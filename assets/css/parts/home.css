@@ -1,0 +1,24 @@
+/* Startseite: nur ergänzende Regeln, Wurzelklassen .hero--home und .home-* */
+.hero--home .media--hero img { display: block; width: 100%; height: auto; }
+
+.home-feature .ba { margin: 0; }
+
+.home-more { margin-top: 2rem; }
+
+.home-akut__list { display: grid; gap: 0; border-top: 1px solid var(--fuge); }
+.home-akut__item { padding: 1.25rem 0; border-bottom: 1px solid var(--fuge); }
+.home-akut__item h3 { margin: 0 0 .4rem; font-family: var(--font-head); }
+.home-akut__item p { margin: 0; }
+.home-akut__phone { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; letter-spacing: -.01em; }
+.home-akut__phone a { color: var(--graphit); text-decoration: none; }
+.home-akut__phone a:hover, .home-akut__phone a:focus-visible { color: var(--rot); text-decoration: underline; }
+
+.home-projects { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 2rem; }
+.home-projects .ba { margin: 0; }
+@media (min-width: 900px) { .home-projects { grid-template-columns: repeat(3, 1fr); } }
+
+.home-founder .home-quals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fuge); }
+.home-founder .home-quals li { display: grid; grid-template-columns: 1fr; gap: .2rem; padding: .9rem 0; border-bottom: 1px solid var(--fuge); }
+.home-founder .home-quals strong { font-family: var(--font-head); color: var(--graphit); }
+.home-founder .home-quals span { color: var(--beton); }
+@media (min-width: 760px) { .home-founder .home-quals li { grid-template-columns: 17rem 1fr; gap: 1.5rem; } }

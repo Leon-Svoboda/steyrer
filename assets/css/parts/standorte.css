@@ -1,0 +1,25 @@
+/* Gruppe standorte + hausverwaltungen + rechtliches */
+
+/* Bezirks- und Ortslisten auf den Standortseiten: zweispaltig, feine Fugen-Linien */
+.standort-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 2rem;
+  border-top: 1px solid var(--fuge);
+}
+.standort-liste li {
+  break-inside: avoid;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--fuge);
+  font-family: var(--font-body);
+  color: var(--graphit);
+}
+@media (max-width: 380px) {
+  .standort-liste { columns: 1; }
+}
+
+/* Rechtstexte: ruhigere Abstände zwischen Paragraphen */
+.agb h2 { margin-top: 2.5rem; }
+.agb h2:first-child { margin-top: 0; }

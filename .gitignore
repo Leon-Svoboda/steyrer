@@ -1,0 +1,44 @@
+# Build-Ausgabe (neu erzeugen mit: python3 build.py)
+/site/
+/.site-build-*/
+/.site-old-*/
+
+# Daten mit personenbezogenen Inhalten (Anfragen, Fotos, Mails, Datenbank) – nie ins Repository
+# (auch dann, wenn eine Vorschau mit "-t public" oder "-t site" sie im Webroot anlegt)
+steyrer-daten/
+_daten/
+/anfragen/
+anfragen-csv/
+anfragen-daten/
+mails/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.eml
+# CSV-Exporte aus dem Dashboard
+steyrer-anfragen-*.csv
+steyrer-kontakte-*.csv
+
+# Lokale Geheimnisse und Protokolle
+.env
+.env.*
+*.log
+.claude/settings.local.json
+
+# Tests und Werkzeuge
+node_modules/
+test-results/
+playwright-report/
+
+# System und Editor
+.DS_Store
+._*
+Thumbs.db
+__pycache__/
+*.pyc
+*.swp
+*~
+.vscode/
+.idea/

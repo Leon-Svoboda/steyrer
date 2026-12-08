@@ -1,0 +1,178 @@
+<form id="anfrage-form" class="anfrage" action="/anfrage.php" method="post" enctype="multipart/form-data" novalidate data-anfrage>
+
+  <div class="anfrage__call">
+    <p class="anfrage__call-text">Lieber telefonieren? <a class="anfrage__call-link" href="tel:{{PHONE_TEL}}">{{PHONE}}</a></p>
+    <p class="anfrage__call-hours small">{{HOURS}}</p>
+  </div>
+
+  <div class="anfrage__progress" data-anfrage-progress>
+    <p class="anfrage__progress-text" id="anfrage-progress-text">Schritt <span data-anfrage-current>1</span> von 4<span class="anfrage__progress-name" data-anfrage-stepname>: Was planen Sie?</span></p>
+    <div class="anfrage__bar" role="progressbar" aria-labelledby="anfrage-progress-text" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+      <span class="anfrage__bar-fill" data-anfrage-bar></span>
+    </div>
+  </div>
+
+  <p class="anfrage__sr" aria-live="polite" data-anfrage-live></p>
+
+  <div class="anfrage__fail" role="alert" tabindex="-1" data-anfrage-fail hidden>
+    <h3 class="anfrage__fail-title">Ihre Anfrage konnte leider nicht gesendet werden</h3>
+    <p>Das liegt an uns oder an der Verbindung, nicht an Ihnen. Ihre Angaben sind noch da. Bitte rufen Sie uns an oder schicken Sie die Anfrage per E-Mail, der Text ist dort schon vorbereitet.</p>
+    <div class="btn-row">
+      <a class="btn btn--call" href="tel:{{PHONE_TEL}}">{{PHONE}} anrufen</a>
+      <a class="btn btn--ghost" href="mailto:{{EMAIL}}" data-anfrage-mailto>Anfrage per E-Mail senden</a>
+    </div>
+  </div>
+
+  <!-- Schritt 1 -->
+  <div class="anfrage__step is-active" data-step="1" data-step-name="Was planen Sie?">
+    <h3 class="anfrage__title" tabindex="-1">Was planen Sie?</h3>
+    <fieldset class="anfrage__group" aria-describedby="anfrage-leistung-hinweis anfrage-leistung-fehler" data-anfrage-group="leistung[]">
+      <legend class="anfrage__legend">Leistung</legend>
+      <p class="anfrage__hint" id="anfrage-leistung-hinweis">Mehrfachauswahl möglich. Wenn Sie unsicher sind, wählen Sie „Sonstiges“.</p>
+      <div class="anfrage__tiles">
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="gesamtumbau"><span class="anfrage__tile-box">Gesamtumbau</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="bad"><span class="anfrage__tile-box">Bad</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="maler"><span class="anfrage__tile-box">Malerarbeiten</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="fliesen"><span class="anfrage__tile-box">Fliesen</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="boden"><span class="anfrage__tile-box">Boden</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="trockenbau"><span class="anfrage__tile-box">Trockenbau</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="daemmung"><span class="anfrage__tile-box">Dämmung/Fassade</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="schimmel"><span class="anfrage__tile-box">Schimmel</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="wasserschaden"><span class="anfrage__tile-box">Wasserschaden</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="diagnose"><span class="anfrage__tile-box">Diagnose</span></label>
+        <label class="anfrage__tile"><input type="checkbox" name="leistung[]" value="sonstiges"><span class="anfrage__tile-box">Sonstiges</span></label>
+      </div>
+      <p class="anfrage__error" id="anfrage-leistung-fehler" data-anfrage-error="leistung[]"></p>
+    </fieldset>
+    <div class="anfrage__nav" data-anfrage-nav>
+      <button type="button" class="btn" data-anfrage-next>Weiter zu Schritt 2</button>
+    </div>
+  </div>
+
+  <!-- Schritt 2 -->
+  <div class="anfrage__step" data-step="2" data-step-name="Objekt und Ort">
+    <h3 class="anfrage__title" tabindex="-1">Um welches Objekt geht es?</h3>
+    <fieldset class="anfrage__group" aria-describedby="anfrage-objekt-fehler" data-anfrage-group="objekt">
+      <legend class="anfrage__legend">Objekt</legend>
+      <div class="anfrage__tiles anfrage__tiles--4">
+        <label class="anfrage__tile"><input type="radio" name="objekt" value="haus"><span class="anfrage__tile-box">Haus</span></label>
+        <label class="anfrage__tile"><input type="radio" name="objekt" value="wohnung"><span class="anfrage__tile-box">Wohnung</span></label>
+        <label class="anfrage__tile"><input type="radio" name="objekt" value="wohnhausanlage"><span class="anfrage__tile-box">Wohnhausanlage</span></label>
+        <label class="anfrage__tile"><input type="radio" name="objekt" value="gewerbe"><span class="anfrage__tile-box">Gewerbe</span></label>
+      </div>
+      <p class="anfrage__error" id="anfrage-objekt-fehler" data-anfrage-error="objekt"></p>
+    </fieldset>
+    <div class="anfrage__row anfrage__row--plz">
+      <div class="field anfrage__field">
+        <label for="anfrage-plz">Postleitzahl</label>
+        <input id="anfrage-plz" class="input" type="text" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="anfrage-plz-fehler">
+        <p class="anfrage__error" id="anfrage-plz-fehler" data-anfrage-error="plz"></p>
+      </div>
+      <div class="field anfrage__field">
+        <label for="anfrage-ort">Ort</label>
+        <input id="anfrage-ort" class="input" type="text" name="ort" autocomplete="address-level2" maxlength="80" aria-describedby="anfrage-ort-hinweis anfrage-ort-fehler">
+        <p class="anfrage__hint" id="anfrage-ort-hinweis">Zum Beispiel Graz-Geidorf, Seiersberg-Pirka oder St. Pölten</p>
+        <p class="anfrage__error" id="anfrage-ort-fehler" data-anfrage-error="ort"></p>
+      </div>
+    </div>
+    <div class="anfrage__nav" data-anfrage-nav>
+      <button type="button" class="btn btn--ghost" data-anfrage-back>Zurück</button>
+      <button type="button" class="btn" data-anfrage-next>Weiter zu Schritt 3</button>
+    </div>
+  </div>
+
+  <!-- Schritt 3 -->
+  <div class="anfrage__step" data-step="3" data-step-name="Zeitraum und Beschreibung">
+    <h3 class="anfrage__title" tabindex="-1">Wann soll es losgehen, und worum geht es genau?</h3>
+    <fieldset class="anfrage__group" data-anfrage-group="zeitraum">
+      <legend class="anfrage__legend">Gewünschter Zeitraum</legend>
+      <div class="anfrage__tiles anfrage__tiles--compact">
+        <label class="anfrage__tile"><input type="radio" name="zeitraum" value="sofort"><span class="anfrage__tile-box">So bald wie möglich</span></label>
+        <label class="anfrage__tile"><input type="radio" name="zeitraum" value="1-3-monate"><span class="anfrage__tile-box">In 1 bis 3 Monaten</span></label>
+        <label class="anfrage__tile"><input type="radio" name="zeitraum" value="3-6-monate"><span class="anfrage__tile-box">In 3 bis 6 Monaten</span></label>
+        <label class="anfrage__tile"><input type="radio" name="zeitraum" value="spaeter"><span class="anfrage__tile-box">Später</span></label>
+        <label class="anfrage__tile"><input type="radio" name="zeitraum" value="offen" checked><span class="anfrage__tile-box">Noch offen</span></label>
+      </div>
+    </fieldset>
+    <div class="field anfrage__field">
+      <label for="anfrage-beschreibung">Kurze Beschreibung <span class="anfrage__optional">(freiwillig)</span></label>
+      <textarea id="anfrage-beschreibung" class="input anfrage__textarea" name="beschreibung" rows="6" maxlength="4000" aria-describedby="anfrage-beschreibung-hinweis"></textarea>
+      <p class="anfrage__hint" id="anfrage-beschreibung-hinweis">Zum Beispiel: Altbauwohnung, 3 Zimmer, Bad und Küche sollen neu, Böden abschleifen. Ein paar Stichworte reichen.</p>
+    </div>
+    <div class="field anfrage__field anfrage__upload">
+      <label for="anfrage-fotos">Fotos <span class="anfrage__optional">(freiwillig, bis zu 5 Fotos, je höchstens 8 MB)</span></label>
+      <input id="anfrage-fotos" class="anfrage__file" type="file" name="fotos[]" multiple accept="image/*" aria-describedby="anfrage-fotos-hinweis anfrage-fotos-fehler" data-anfrage-files-input>
+      <p class="anfrage__hint" id="anfrage-fotos-hinweis">Ein Foto vom Raum oder vom Schaden hilft uns, schon beim Rückruf konkret zu werden. Am Handy können Sie direkt ein Foto aufnehmen.</p>
+      <ul class="anfrage__files" data-anfrage-files hidden></ul>
+      <p class="anfrage__files-actions" data-anfrage-files-actions hidden><button type="button" class="anfrage__linkbtn" data-anfrage-files-clear>Fotos wieder entfernen</button></p>
+      <p class="anfrage__error" id="anfrage-fotos-fehler" data-anfrage-error="fotos[]"></p>
+    </div>
+    <div class="anfrage__nav" data-anfrage-nav>
+      <button type="button" class="btn btn--ghost" data-anfrage-back>Zurück</button>
+      <button type="button" class="btn" data-anfrage-next>Weiter zu Schritt 4</button>
+    </div>
+  </div>
+
+  <!-- Schritt 4 -->
+  <div class="anfrage__step" data-step="4" data-step-name="Ihre Kontaktdaten">
+    <h3 class="anfrage__title" tabindex="-1">Wie erreichen wir Sie?</h3>
+    <div class="field anfrage__field">
+      <label for="anfrage-name">Ihr Name</label>
+      <input id="anfrage-name" class="input" type="text" name="name" autocomplete="name" maxlength="120" aria-describedby="anfrage-name-fehler">
+      <p class="anfrage__error" id="anfrage-name-fehler" data-anfrage-error="name"></p>
+    </div>
+    <div class="anfrage__row">
+      <div class="field anfrage__field">
+        <label for="anfrage-telefon">Telefonnummer</label>
+        <input id="anfrage-telefon" class="input" type="tel" name="telefon" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="anfrage-telefon-hinweis anfrage-telefon-fehler">
+        <p class="anfrage__hint" id="anfrage-telefon-hinweis">Wir rufen Sie zurück, damit wir offene Fragen gleich klären können.</p>
+        <p class="anfrage__error" id="anfrage-telefon-fehler" data-anfrage-error="telefon"></p>
+      </div>
+      <div class="field anfrage__field">
+        <label for="anfrage-email">E-Mail <span class="anfrage__optional">(freiwillig)</span></label>
+        <input id="anfrage-email" class="input" type="email" name="email" autocomplete="email" maxlength="160" aria-describedby="anfrage-email-fehler">
+        <p class="anfrage__error" id="anfrage-email-fehler" data-anfrage-error="email"></p>
+      </div>
+    </div>
+    <fieldset class="anfrage__group" data-anfrage-group="rueckruf">
+      <legend class="anfrage__legend">Wann passt ein Rückruf am besten?</legend>
+      <div class="anfrage__tiles anfrage__tiles--4">
+        <label class="anfrage__tile"><input type="radio" name="rueckruf" value="vormittag"><span class="anfrage__tile-box">Vormittag</span></label>
+        <label class="anfrage__tile"><input type="radio" name="rueckruf" value="mittag"><span class="anfrage__tile-box">Mittag</span></label>
+        <label class="anfrage__tile"><input type="radio" name="rueckruf" value="nachmittag"><span class="anfrage__tile-box">Nachmittag</span></label>
+        <label class="anfrage__tile"><input type="radio" name="rueckruf" value="egal" checked><span class="anfrage__tile-box">Egal</span></label>
+      </div>
+    </fieldset>
+    <div class="anfrage__consent">
+      <label class="anfrage__check" for="anfrage-zustimmung">
+        <input id="anfrage-zustimmung" type="checkbox" name="zustimmung" value="ja" aria-describedby="anfrage-zustimmung-fehler">
+        <span class="anfrage__check-box" aria-hidden="true"></span>
+        <span class="anfrage__check-text">Ich bin einverstanden, dass Steyrer Bau meine Angaben zur Bearbeitung dieser Anfrage speichert und mich dazu kontaktiert. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span>
+      </label>
+      <p class="anfrage__error" id="anfrage-zustimmung-fehler" data-anfrage-error="zustimmung"></p>
+    </div>
+
+    <!-- Versteckte Felder: Herkunft der Anfrage (für die Auswertung) -->
+    <input type="hidden" name="gclid" value="">
+    <input type="hidden" name="gbraid" value="">
+    <input type="hidden" name="wbraid" value="">
+    <input type="hidden" name="utm_source" value="">
+    <input type="hidden" name="utm_medium" value="">
+    <input type="hidden" name="utm_campaign" value="">
+    <input type="hidden" name="utm_term" value="">
+    <input type="hidden" name="utm_content" value="">
+    <input type="hidden" name="landingpage" value="">
+    <input type="hidden" name="referrer" value="">
+    <input type="hidden" name="ts" value="">
+    <div class="anfrage__hp" aria-hidden="true">
+      <label for="anfrage-website">Website (bitte leer lassen)</label>
+      <input id="anfrage-website" type="text" name="website" value="" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="anfrage__nav anfrage__nav--submit">
+      <button type="button" class="btn btn--ghost" data-anfrage-back data-anfrage-nav>Zurück</button>
+      <button type="submit" class="btn btn--lg" data-anfrage-submit>Anfrage senden</button>
+    </div>
+    <p class="anfrage__hint anfrage__after">Nach dem Absenden melden wir uns telefonisch bei Ihnen. Ihre Angaben verwenden wir nur für diese Anfrage.</p>
+  </div>
+</form>

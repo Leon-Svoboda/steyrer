@@ -1,0 +1,147 @@
+/* Raumklima-Check (Schimmelsanierung). Wurzel: .tool-raumklima
+   Ampelfarben sind reine Funktionsfarben (Status), nur in diesem Tool,
+   immer zusammen mit Text und Position. */
+.tool-raumklima {
+  --rk-ok: #2E6B45;
+  --rk-watch: #8A5A00;
+  --rk-risk: var(--rot-dunkel);
+}
+
+.tool-raumklima .rk-form { display: grid; gap: 32px; }
+.tool-raumklima .rk-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tool-raumklima .rk-legend {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--graphit);
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.tool-raumklima .rk-inputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .tool-raumklima .rk-inputs { grid-template-columns: 1fr 1fr; }
+}
+
+.tool-raumklima .rk-stepper {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  gap: 8px;
+  align-items: stretch;
+}
+.tool-raumklima .rk-step {
+  min-height: 56px;
+  border: 1px solid var(--fuge);
+  border-radius: 6px;
+  background: var(--weiss);
+  color: var(--graphit);
+  font-family: var(--font-body);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tool-raumklima .rk-step:hover { border-color: var(--beton); }
+.tool-raumklima .rk-step:focus-visible { outline: 3px solid var(--graphit); outline-offset: 2px; }
+.tool-raumklima .rk-number {
+  min-height: 56px;
+  font-size: 28px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.tool-raumklima .rk-number::-webkit-outer-spin-button,
+.tool-raumklima .rk-number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Ergebnis */
+.tool-raumklima .rk-result {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--fuge);
+  display: grid;
+  gap: 16px;
+}
+.tool-raumklima .rk-heading { margin: 0; }
+
+.tool-raumklima .rk-ampel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.tool-raumklima .rk-ampel__seg {
+  padding: 10px 8px;
+  border: 1px solid var(--fuge);
+  background: var(--kalk);
+  color: var(--beton);
+  font-size: 16px;
+  text-align: center;
+  line-height: 1.3;
+}
+.tool-raumklima [data-level="ok"] [data-seg="ok"] { background: var(--rk-ok); border-color: var(--rk-ok); color: var(--weiss); font-weight: 700; }
+.tool-raumklima [data-level="watch"] [data-seg="watch"] { background: var(--rk-watch); border-color: var(--rk-watch); color: var(--weiss); font-weight: 700; }
+.tool-raumklima [data-level="risk"] [data-seg="risk"] { background: var(--rk-risk); border-color: var(--rk-risk); color: var(--weiss); font-weight: 700; }
+
+.tool-raumklima .rk-badge {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--graphit);
+}
+.tool-raumklima .rk-dot {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--fuge);
+}
+.tool-raumklima [data-level="ok"] .rk-dot { background: var(--rk-ok); }
+.tool-raumklima [data-level="watch"] .rk-dot { background: var(--rk-watch); }
+.tool-raumklima [data-level="risk"] .rk-dot { background: var(--rk-risk); }
+.tool-raumklima [data-level="none"] .rk-ampel { display: none; }
+
+.tool-raumklima .rk-text { margin: 0; font-size: 18px; }
+.tool-raumklima .rk-tips { margin: 0; }
+.tool-raumklima .rk-note { margin: 0; }
+
+.tool-raumklima .rk-next {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--fuge);
+}
+
+/* Druck: JS hängt eine Zusammenfassung als .rk-print-root an body an */
+.rk-print-root,
+.tool-raumklima .rk-print-contact { display: none; }
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+  html.print-raumklima body > *:not(.rk-print-root) { display: none !important; }
+  html.print-raumklima .rk-print-root {
+    display: block;
+    color: var(--graphit);
+    background: var(--weiss);
+    font-family: var(--font-body);
+    font-size: 13pt;
+  }
+  html.print-raumklima .rk-print-root .rk-print-contact { display: block; margin-top: 10mm; }
+  .rk-print-root h2 { font-family: var(--font-head); font-size: 22pt; margin: 0 0 4mm; }
+  .rk-print-root .rk-print-meta { margin: 0 0 6mm; }
+  .rk-print-root .rk-result { border-top: 0.75pt solid var(--graphit); margin-top: 0; }
+  .rk-print-root .rk-ampel__seg,
+  .rk-print-root .rk-dot {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,59 @@
+/* Gruppe Referenzen + Über uns */
+
+/* Filter-Hinweis und Platzhalter-Kacheln */
+.ref-filter { margin-bottom: 1.5rem; }
+.tile--pending { cursor: default; }
+.tile--pending .tile__title { color: var(--beton); }
+.ref-hint { margin-top: 2rem; max-width: 68ch; }
+
+/* Galerie Projektseite */
+.ref-gallery {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  margin-bottom: 1.5rem;
+}
+.ref-gallery img { display: block; width: 100%; height: auto; border-radius: 0; }
+@media (min-width: 760px) {
+  .ref-gallery { grid-template-columns: 7fr 5fr; }
+  .ref-gallery__main { grid-row: span 2; }
+}
+
+/* Team */
+.ref-team {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  margin-bottom: 2rem;
+}
+.ref-team__person { margin: 0; }
+.ref-team__person figcaption { margin-top: .75rem; font-size: .95rem; }
+@media (min-width: 640px) { .ref-team { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .ref-team { grid-template-columns: repeat(3, 1fr); } }
+
+/* Firmengeschichte als Zeitleiste */
+.ref-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--fuge);
+}
+.ref-timeline > li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--fuge);
+}
+.ref-timeline__year {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--graphit);
+}
+.ref-timeline h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.ref-timeline p { margin: 0; color: var(--beton); }
+@media (max-width: 480px) {
+  .ref-timeline > li { grid-template-columns: 1fr; gap: .25rem; }
+}

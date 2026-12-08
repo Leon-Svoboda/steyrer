@@ -1,0 +1,111 @@
+/* Fliesen-Planer (/fliesen-planer/). Wurzelklassen: .tool-fliesen, .tool-fliesen-kunden */
+
+.tool-fliesen__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.tool-fliesen__main { min-width: 0; }
+
+/* Vorschau: mobil oben (kompakt, mitlaufend), Desktop rechts sticky */
+.tool-fliesen__preview { order: -1; min-width: 0; }
+.tool-fliesen__stage { width: 100%; max-width: 30rem; }
+.tool-fliesen__canvas { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; background: var(--fuge); border: 1px solid var(--fuge); }
+.tool-fliesen__scale { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .9375rem; color: var(--beton); font-variant-numeric: tabular-nums; }
+.tool-fliesen__scalebar { display: block; width: 25%; height: 8px; border: 2px solid var(--graphit); border-top: 0; }
+.tool-fliesen__caption { margin-top: 6px; }
+.tool-fliesen__live { margin-top: 12px; font-weight: 700; color: var(--graphit); }
+
+.tool-fliesen__toggle { display: inline-flex; margin-bottom: 14px; border: 1.5px solid var(--graphit); border-radius: var(--radius); overflow: hidden; }
+.tool-fliesen__toggle button {
+  min-height: 48px; min-width: 96px; padding: 8px 18px; border: 0; background: var(--weiss); color: var(--graphit);
+  font: 700 1rem/1.2 var(--font-body); cursor: pointer;
+}
+.tool-fliesen__toggle button + button { border-left: 1.5px solid var(--graphit); }
+.tool-fliesen__toggle button[aria-pressed="true"] { background: var(--graphit); color: var(--weiss); }
+.tool-fliesen__toggle button:focus-visible { outline: 3px solid var(--rot); outline-offset: -3px; }
+
+@media (max-width: 959px) {
+  .tool-fliesen.is-ready .tool-fliesen__preview {
+    position: sticky; top: 72px; z-index: 5; margin: 0 calc(-1 * clamp(20px, 3.2vw, 44px)); padding: 12px clamp(20px, 3.2vw, 44px);
+    background: var(--weiss); border-bottom: 1px solid var(--fuge);
+    display: grid; grid-template-columns: min(30vh, 46%) minmax(0, 1fr); gap: 4px 16px; align-items: start;
+  }
+  .section--white .tool-fliesen.is-ready .tool-fliesen__preview { background: var(--kalk); }
+  .tool-fliesen.is-ready .tool-fliesen__stage { grid-column: 1; grid-row: 1 / span 3; }
+  .tool-fliesen.is-ready .tool-fliesen__toggle { grid-column: 2; margin: 0; }
+  .tool-fliesen.is-ready .tool-fliesen__toggle button { min-width: 0; padding: 8px 14px; }
+  .tool-fliesen.is-ready .tool-fliesen__caption { grid-column: 2; font-size: .9375rem; }
+  .tool-fliesen.is-ready .tool-fliesen__live { grid-column: 2; font-size: .9375rem; margin-top: 0; }
+}
+@media (max-width: 959px) and (max-height: 560px) {
+  .tool-fliesen.is-ready .tool-fliesen__preview { position: static; }
+}
+@media (min-width: 960px) {
+  .tool-fliesen__layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .tool-fliesen__preview { order: 2; position: sticky; top: 96px; }
+  .tool-fliesen__stage { max-width: none; }
+}
+
+/* Fortschritt */
+.tool-fliesen__progress { margin-bottom: 24px; }
+.tool-fliesen__count { margin: 0 0 10px; font-weight: 700; color: var(--beton); font-variant-numeric: tabular-nums; }
+.tool-fliesen__track { height: 4px; background: var(--fuge); overflow: hidden; }
+.tool-fliesen__fill { display: block; height: 100%; width: 100%; background: var(--graphit); transform: scaleX(.2); transform-origin: left center; transition: transform .2s ease; }
+.tool-fliesen:not(.is-ready) .tool-fliesen__progress,
+.tool-fliesen:not(.is-ready) .tool-fliesen__nav,
+.tool-fliesen:not(.is-ready) .tool-fliesen__preview { display: none; }
+
+/* Schritte */
+.tool-fliesen__step { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tool-fliesen__step + .tool-fliesen__step { margin-top: 40px; }
+.tool-fliesen.is-ready .tool-fliesen__step + .tool-fliesen__step { margin-top: 0; }
+.tool-fliesen__q { margin: 0 0 8px; font-family: var(--font-head); font-size: var(--fs-h3); line-height: 1.25; }
+.tool-fliesen__q:focus { outline: none; }
+.tool-fliesen__q:focus-visible { outline: 3px solid var(--graphit); outline-offset: 4px; }
+.tool-fliesen__help { margin: 0 0 20px; color: var(--beton); }
+.tool-fliesen__sub { margin: 32px 0 12px; font-weight: 700; font-family: var(--font-head); font-size: 1.1875rem; }
+.tool-fliesen__hint { margin-top: 16px; color: var(--graphit); }
+.tool-fliesen__hint:empty { display: none; }
+.tool-fliesen__choices--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+
+/* Kacheln mit Vorschaubild */
+.tool-fliesen .choice--sw span { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; padding: 12px 12px 14px 50px; }
+.tool-fliesen .choice--sw span::before, .tool-fliesen .choice--sw span::after { top: auto; bottom: 14px; margin-top: 0; }
+.tool-fliesen .choice--sw input[type="radio"]:checked + span::after { bottom: 20px; }
+.tool-fliesen__sw { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; background: var(--fuge); }
+.tool-fliesen .choice--sw .tool-fliesen__sw { margin-left: -38px; width: calc(100% + 38px); }
+.tool-fliesen__size { display: block; font-weight: 400; color: var(--beton); font-size: .9375rem; }
+.tool-fliesen .choice.is-off span { opacity: .4; }
+.tool-fliesen .choice.is-off input { cursor: not-allowed; }
+
+/* Navigation */
+.tool-fliesen__nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--fuge); }
+.tool-fliesen__nav [data-fp-next] { margin-left: auto; min-width: 12rem; }
+.tool-fliesen__nav [hidden] { display: none; }
+
+/* Ergebnis */
+.tool-fliesen__summary { font-family: var(--font-head); font-size: var(--fs-lead); line-height: 1.4; font-weight: 700; color: var(--graphit); margin: 0 0 28px; }
+.tool-fliesen__calc { padding: 24px 0; border-top: 1px solid var(--fuge); border-bottom: 1px solid var(--fuge); }
+.tool-fliesen__calc .field { max-width: 18rem; }
+.tool-fliesen__need { margin-top: 14px; font-weight: 700; }
+.tool-fliesen__need:empty { display: none; }
+.tool-fliesen__actions { margin-top: 28px; }
+.tool-fliesen__result .note { margin-top: 28px; }
+
+/* Druckansicht: nur Vorschau und Zusammenfassung */
+.tool-fliesen__printout { display: none; }
+@media print {
+  body:has(.tool-fliesen__printout) *:not(:has(.tool-fliesen__printout)):not(.tool-fliesen__printout):not(.tool-fliesen__printout *) { display: none !important; }
+  body:has(.tool-fliesen__printout) :has(.tool-fliesen__printout) { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; min-height: 0 !important; position: static !important; display: block !important; }
+  .tool-fliesen__printout { display: block !important; color: #000; font-size: 12pt; line-height: 1.45; }
+  .tool-fliesen__printout > * + * { margin-top: 10pt; }
+  .tool-fliesen__printtitle { font-size: 18pt; font-weight: 700; }
+  .tool-fliesen__printimg { display: block; width: 12cm; height: 12cm; border: 1px solid #999; }
+}
+
+/* So sieht es bei echten Kunden aus */
+.tool-fliesen-kunden__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 8px; }
+.tool-fliesen-kunden__grid figure { margin: 0; }
+.tool-fliesen-kunden__grid figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--beton); }
+@media (min-width: 760px) { .tool-fliesen-kunden__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tool-fliesen-kunden__note { margin-top: 20px; }
+
+/* Kacheln mit zweiter Zeile (Formate) */
+.tool-fliesen .choice--col span { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }

@@ -1,0 +1,16 @@
+/* Werkzeug-Übersicht (/tools/). Wurzelklasse: .tools-liste */
+
+.tools-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fuge); }
+.tools-liste__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-bottom: 1px solid var(--fuge); }
+.tools-liste__text > * + * { margin-top: .6em; }
+.tools-liste__name { margin: 0; font-family: var(--font-head); font-size: var(--fs-h3); line-height: 1.25; }
+.tools-liste__name a { color: var(--graphit); text-decoration: none; }
+.tools-liste__name a:hover, .tools-liste__name a:focus-visible { color: var(--rot); text-decoration: underline; }
+.tools-liste__meta { color: var(--beton); font-size: var(--fs-small); }
+.tools-liste__action { align-self: center; }
+@media (min-width: 860px) {
+  .tools-liste__item { grid-template-columns: minmax(0, 1fr) 16rem; }
+  .tools-liste__action { justify-self: end; }
+  .tools-liste__text { max-width: 46rem; }
+}
+.tools-liste__more { margin-top: 40px; max-width: 46rem; }

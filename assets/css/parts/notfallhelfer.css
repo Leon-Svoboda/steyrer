@@ -1,0 +1,141 @@
+/* Wasserschaden-Notfallhelfer. Wurzel: .tool-notfall */
+
+.tool-notfall .nf-progress { margin-bottom: 24px; }
+.tool-notfall .nf-progress__text {
+  margin: 0 0 8px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--graphit);
+  font-variant-numeric: tabular-nums;
+}
+.tool-notfall .nf-progress__bar {
+  height: 8px;
+  background: var(--kalk);
+  border: 1px solid var(--fuge);
+}
+.tool-notfall .nf-progress__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--graphit);
+  transition: width 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-notfall .nf-progress__fill { transition: none; }
+}
+
+.tool-notfall .nf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--fuge);
+}
+.tool-notfall .nf-item {
+  display: grid;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--fuge);
+}
+@media (min-width: 900px) {
+  .tool-notfall .nf-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+.tool-notfall .nf-check {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  cursor: pointer;
+}
+.tool-notfall .nf-check input {
+  width: 32px;
+  height: 32px;
+  margin: 2px 0 0;
+  accent-color: var(--graphit);
+  cursor: pointer;
+}
+.tool-notfall .nf-check input:focus-visible { outline: 3px solid var(--graphit); outline-offset: 2px; }
+.tool-notfall .nf-check__body { display: grid; gap: 6px; }
+.tool-notfall .nf-check__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--graphit);
+}
+.tool-notfall .nf-check__text { color: var(--beton); font-size: 18px; line-height: 1.6; }
+.tool-notfall .is-done .nf-check__title { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--beton); }
+.tool-notfall .is-done .nf-check__title::after { content: " (erledigt)"; text-decoration: none; display: inline-block; font-family: var(--font-body); font-weight: 400; font-size: 16px; }
+
+.tool-notfall .nf-call { justify-self: start; }
+@media (min-width: 900px) { .tool-notfall .nf-call { margin-left: 0; } }
+
+.tool-notfall .nf-finish {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--kalk);
+  border-left: 4px solid var(--graphit);
+}
+.tool-notfall .nf-finish[hidden] { display: none; }
+.tool-notfall .nf-actions { margin-top: 24px; }
+
+/* Druckblatt: am Bildschirm unsichtbar */
+.tool-notfall .nf-sheet { display: none; }
+
+/* Druck: JS hängt eine Kopie des Blatts als .nf-print-root an body an */
+.nf-print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+  html.print-notfall body > *:not(.nf-print-root) { display: none !important; }
+  html.print-notfall .nf-print-root { display: block; }
+  html.print-notfall .nf-print-root .nf-sheet {
+    display: block;
+    color: var(--graphit);
+    background: var(--weiss);
+    font-family: var(--font-body);
+    font-size: 13pt;
+    line-height: 1.45;
+  }
+  .tool-notfall .nf-sheet__brand { margin: 0 0 4mm; font-size: 11pt; }
+  .tool-notfall .nf-sheet__title { margin: 0 0 6mm; font-family: var(--font-head); font-size: 22pt; line-height: 1.15; }
+  .tool-notfall .nf-sheet__phone {
+    margin: 0;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 34pt;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .tool-notfall .nf-sheet__hours { margin: 2mm 0 6mm; font-size: 11pt; }
+  .tool-notfall .nf-sheet__alarm { margin: 0 0 6mm; padding: 3mm 4mm; border: 1.5pt solid var(--graphit); font-weight: 700; }
+  .tool-notfall .nf-sheet__list { margin: 0 0 8mm; padding-left: 0; list-style: none; counter-reset: nf; }
+  .tool-notfall .nf-sheet__list li {
+    counter-increment: nf;
+    position: relative;
+    padding: 3mm 0 3mm 14mm;
+    border-bottom: 0.5pt solid var(--beton);
+    font-size: 14pt;
+    break-inside: avoid;
+  }
+  .tool-notfall .nf-sheet__list li::before {
+    content: counter(nf);
+    position: absolute;
+    left: 0;
+    top: 2.5mm;
+    width: 7mm;
+    height: 7mm;
+    border: 1.5pt solid var(--graphit);
+    text-align: center;
+    line-height: 7mm;
+    font-size: 10pt;
+  }
+  .tool-notfall .nf-sheet__fill { margin: 0 0 8mm; }
+  .tool-notfall .nf-sheet__fill div { display: grid; grid-template-columns: 62mm 1fr; gap: 4mm; align-items: end; margin-bottom: 5mm; }
+  .tool-notfall .nf-sheet__fill dt { font-size: 11pt; }
+  .tool-notfall .nf-sheet__fill dd { margin: 0; height: 7mm; border-bottom: 0.75pt solid var(--graphit); }
+  .tool-notfall .nf-sheet__foot { margin: 0; font-size: 10pt; }
+}

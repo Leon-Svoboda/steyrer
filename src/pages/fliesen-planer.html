@@ -1,0 +1,282 @@
+---
+title: Fliesen-Planer: Fliesen online zusammenstellen | Steyrer Bau Graz
+description: Fliesen für Bad, Küche oder Wohnraum in Graz online zusammenstellen: Optik, Format, Muster und Fuge wählen, Vorschau 2 x 2 m sehen, Bedarf berechnen.
+nav: leistungen
+crumb: Fliesen-Planer
+---
+
+<section class="page-hero">
+  <div class="container split split--7-5 split--center">
+    <div class="split__a stack">
+      <h1>Fliesen-Planer: Ihre Fliesen in fünf Schritten zusammenstellen</h1>
+      <p class="lead">Wählen Sie Einsatzort, Optik, Format, Verlegemuster und Fuge. Die Vorschau zeichnet sofort eine Fläche von 2 x 2 Metern im richtigen Maßstab. Ihre Auswahl können Sie ausdrucken oder direkt an uns schicken, für Ihr Bad, Ihre Küche oder Ihren Wohnraum in Graz und Umgebung.</p>
+      <div class="btn-row">
+        <a class="btn" href="/kontakt/?leistung=fliesen#anfrage">Fliesenarbeiten anfragen</a>
+        <a class="btn btn--call" href="tel:{{PHONE_TEL}}">{{PHONE}} anrufen</a>
+      </div>
+      <p class="small muted">{{HOURS}}. Lieber gleich persönlich besprechen? Rufen Sie an, wir nehmen uns Zeit.</p>
+    </div>
+    <div class="split__b stack">
+      <p><strong>So funktioniert der Planer</strong></p>
+      <ul class="checks">
+        <li>Eine Frage pro Bildschirm, große Felder zum Antippen</li>
+        <li>Vorschau maßstäblich: Ausschnitt 2 x 2 m, als Boden oder als Wand</li>
+        <li>Fliesenbedarf inklusive Verschnitt als Richtwert</li>
+        <li>Keine Anmeldung, keine E-Mail-Adresse nötig. Gespeichert wird nur, was Sie selbst absenden.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head stack">
+      <h2>Fliesen zusammenstellen</h2>
+      <p class="lead">Beginnen Sie mit dem Einsatzort. Sie können jederzeit zurückgehen und etwas ändern, die Vorschau passt sich sofort an.</p>
+      <p class="small muted">Der Planer zeigt gängige Fliesenarten, Formate und Verlegemuster. <span class="todo">[KUNDE: Optionen abgleichen, nur zeigen, was verlegt wird]</span></p>
+    </div>
+
+    <div class="tool tool-fliesen" data-tool="fliesen-planer">
+      <div class="tool-fliesen__layout">
+
+        <div class="tool-fliesen__preview" aria-label="Vorschau">
+          <div class="tool-fliesen__toggle" role="group" aria-label="Ansicht der Vorschau">
+            <button type="button" data-fp-view="boden" aria-pressed="true">Boden</button>
+            <button type="button" data-fp-view="wand" aria-pressed="false">Wand</button>
+          </div>
+          <div class="tool-fliesen__stage">
+            <canvas class="tool-fliesen__canvas" width="600" height="600" role="img" aria-label="Vorschau der Fliesenfläche, Ausschnitt 2 x 2 Meter"></canvas>
+            <div class="tool-fliesen__scale"><span class="tool-fliesen__scalebar" aria-hidden="true"></span><span>50 cm</span></div>
+          </div>
+          <p class="tool-fliesen__caption small muted">Draufsicht Boden, Ausschnitt 2 x 2 m, maßstäblich gezeichnet.</p>
+          <p class="tool-fliesen__live" aria-live="polite"></p>
+        </div>
+
+        <div class="tool-fliesen__main">
+          <div class="tool-fliesen__progress">
+            <p class="tool-fliesen__count" aria-live="polite">Schritt 1 von 5</p>
+            <div class="tool-fliesen__track" aria-hidden="true"><span class="tool-fliesen__fill"></span></div>
+          </div>
+
+          <fieldset class="tool-fliesen__step" data-fp-step="1" aria-labelledby="fp-q1">
+            <h3 class="tool-fliesen__q" id="fp-q1" tabindex="-1">Wo sollen die Fliesen verlegt werden?</h3>
+            <p class="tool-fliesen__help">Die Vorschau stellt sich passend auf Boden oder Wand ein. Sie können die Ansicht auch selbst umschalten.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="fp-ort" value="bad-boden" checked><span>Bad, Boden</span></label>
+              <label class="choice"><input type="radio" name="fp-ort" value="bad-wand"><span>Bad, Wand</span></label>
+              <label class="choice"><input type="radio" name="fp-ort" value="dusche"><span>Dusche</span></label>
+              <label class="choice"><input type="radio" name="fp-ort" value="kueche"><span>Küche</span></label>
+              <label class="choice"><input type="radio" name="fp-ort" value="wohnraum"><span>Wohnraum</span></label>
+              <label class="choice"><input type="radio" name="fp-ort" value="terrasse"><span>Terrasse oder Balkon</span></label>
+            </div>
+            <p class="tool-fliesen__hint tool-fliesen__orthint" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="tool-fliesen__step" data-fp-step="2" aria-labelledby="fp-q2">
+            <h3 class="tool-fliesen__q" id="fp-q2" tabindex="-1">Welche Optik gefällt Ihnen?</h3>
+            <p class="tool-fliesen__help">Darunter wählen Sie Farbton und Oberfläche. Die kleinen Bilder zeigen die Wirkung im gewählten Farbton.</p>
+            <div class="choices">
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="beton" checked><span><canvas class="tool-fliesen__sw" data-sw="optik:beton" aria-hidden="true"></canvas>Beton</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="marmor"><span><canvas class="tool-fliesen__sw" data-sw="optik:marmor" aria-hidden="true"></canvas>Marmor</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="holz"><span><canvas class="tool-fliesen__sw" data-sw="optik:holz" aria-hidden="true"></canvas>Holz</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="naturstein"><span><canvas class="tool-fliesen__sw" data-sw="optik:naturstein" aria-hidden="true"></canvas>Naturstein</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="terrazzo"><span><canvas class="tool-fliesen__sw" data-sw="optik:terrazzo" aria-hidden="true"></canvas>Terrazzo</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="einfarbig"><span><canvas class="tool-fliesen__sw" data-sw="optik:einfarbig" aria-hidden="true"></canvas>Einfarbig</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="muster"><span><canvas class="tool-fliesen__sw" data-sw="optik:muster" aria-hidden="true"></canvas>Muster, Zementfliese</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-optik" value="cotto"><span><canvas class="tool-fliesen__sw" data-sw="optik:cotto" aria-hidden="true"></canvas>Cotto, mediterran</span></label>
+            </div>
+
+            <p class="tool-fliesen__sub" id="fp-sub-ton">Farbton</p>
+            <div class="choices" role="radiogroup" aria-labelledby="fp-sub-ton">
+              <label class="choice choice--sw"><input type="radio" name="fp-ton" value="weiss"><span><canvas class="tool-fliesen__sw" data-sw="ton:weiss" aria-hidden="true"></canvas>Weiß</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-ton" value="beige"><span><canvas class="tool-fliesen__sw" data-sw="ton:beige" aria-hidden="true"></canvas>Beige</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-ton" value="grau" checked><span><canvas class="tool-fliesen__sw" data-sw="ton:grau" aria-hidden="true"></canvas>Grau</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-ton" value="taupe"><span><canvas class="tool-fliesen__sw" data-sw="ton:taupe" aria-hidden="true"></canvas>Taupe</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-ton" value="braun"><span><canvas class="tool-fliesen__sw" data-sw="ton:braun" aria-hidden="true"></canvas>Braun</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-ton" value="anthrazit"><span><canvas class="tool-fliesen__sw" data-sw="ton:anthrazit" aria-hidden="true"></canvas>Anthrazit</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-ton" value="schwarz"><span><canvas class="tool-fliesen__sw" data-sw="ton:schwarz" aria-hidden="true"></canvas>Schwarz</span></label>
+            </div>
+
+            <p class="tool-fliesen__sub" id="fp-sub-ofl">Oberfläche</p>
+            <div class="choices" role="radiogroup" aria-labelledby="fp-sub-ofl">
+              <label class="choice"><input type="radio" name="fp-oberflaeche" value="matt" checked><span>Matt</span></label>
+              <label class="choice"><input type="radio" name="fp-oberflaeche" value="glaenzend"><span>Glänzend</span></label>
+              <label class="choice"><input type="radio" name="fp-oberflaeche" value="strukturiert"><span>Strukturiert, rutschhemmend</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tool-fliesen__step" data-fp-step="3" aria-labelledby="fp-q3">
+            <h3 class="tool-fliesen__q" id="fp-q3" tabindex="-1">Welches Format sollen die Fliesen haben?</h3>
+            <p class="tool-fliesen__help">Typische Beispiele. Die Vorschau zeichnet das Format maßstäblich, Sie sehen also sofort, wie viele Fugen eine Fläche bekommt.</p>
+            <div class="choices tool-fliesen__choices--wide">
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="mosaik"><span>Mosaik<small class="tool-fliesen__size">gezeigt: 5 x 5 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="klein"><span>Klein<small class="tool-fliesen__size">10 x 10 bis 20 x 20 cm, gezeigt: 20 x 20 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="metro"><span>Metro<small class="tool-fliesen__size">7,5 x 15 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="riemchen"><span>Riemchen<small class="tool-fliesen__size">10 x 30 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="r3060"><span>Rechteck<small class="tool-fliesen__size">30 x 60 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="r60120"><span>Rechteck groß<small class="tool-fliesen__size">60 x 120 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="q60" checked><span>Quadrat<small class="tool-fliesen__size">60 x 60 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="q120"><span>Quadrat groß<small class="tool-fliesen__size">120 x 120 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="diele"><span>Holzdiele<small class="tool-fliesen__size">20 x 120 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="platte"><span>Großformat-Platte<small class="tool-fliesen__size">gezeigt: 120 x 240 cm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-format" value="sechseck"><span>Sechseck<small class="tool-fliesen__size">gezeigt: ca. 20 cm breit</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tool-fliesen__step" data-fp-step="4" aria-labelledby="fp-q4">
+            <h3 class="tool-fliesen__q" id="fp-q4" tabindex="-1">In welchem Muster sollen die Fliesen verlegt werden?</h3>
+            <p class="tool-fliesen__help">Das Verlegemuster verändert die Wirkung eines Raums oft stärker als die Fliese selbst. Diagonal und Fischgrät brauchen etwas mehr Material.</p>
+            <div class="choices">
+              <label class="choice choice--sw"><input type="radio" name="fp-muster" value="raster" checked><span><canvas class="tool-fliesen__sw" data-sw="muster:raster" aria-hidden="true"></canvas>Raster (Kreuzfuge)</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-muster" value="halb"><span><canvas class="tool-fliesen__sw" data-sw="muster:halb" aria-hidden="true"></canvas>Halbverband</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-muster" value="drittel"><span><canvas class="tool-fliesen__sw" data-sw="muster:drittel" aria-hidden="true"></canvas>Drittelverband</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-muster" value="fischgraet"><span><canvas class="tool-fliesen__sw" data-sw="muster:fischgraet" aria-hidden="true"></canvas>Fischgrät</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-muster" value="diagonal"><span><canvas class="tool-fliesen__sw" data-sw="muster:diagonal" aria-hidden="true"></canvas>Diagonal</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-muster" value="wild"><span><canvas class="tool-fliesen__sw" data-sw="muster:wild" aria-hidden="true"></canvas>Wilder Verband</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-muster" value="gestapelt"><span><canvas class="tool-fliesen__sw" data-sw="muster:gestapelt" aria-hidden="true"></canvas>Senkrecht gestapelt</span></label>
+            </div>
+            <p class="tool-fliesen__hint tool-fliesen__pathint" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="tool-fliesen__step" data-fp-step="5" aria-labelledby="fp-q5">
+            <h3 class="tool-fliesen__q" id="fp-q5" tabindex="-1">Welche Fuge passt dazu?</h3>
+            <p class="tool-fliesen__help">Eine Fuge im Ton der Fliese wirkt ruhig, eine kontrastreiche Fuge betont das Muster. Helle Fugen am Boden zeigen Gebrauchsspuren eher als graue.</p>
+            <p class="tool-fliesen__sub" id="fp-sub-fuge">Farbe der Fuge</p>
+            <div class="choices" role="radiogroup" aria-labelledby="fp-sub-fuge">
+              <label class="choice choice--sw"><input type="radio" name="fp-fuge" value="weiss"><span><canvas class="tool-fliesen__sw" data-sw="fuge:weiss" aria-hidden="true"></canvas>Weiß</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-fuge" value="hellgrau" checked><span><canvas class="tool-fliesen__sw" data-sw="fuge:hellgrau" aria-hidden="true"></canvas>Hellgrau</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-fuge" value="zementgrau"><span><canvas class="tool-fliesen__sw" data-sw="fuge:zementgrau" aria-hidden="true"></canvas>Zementgrau</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-fuge" value="anthrazit"><span><canvas class="tool-fliesen__sw" data-sw="fuge:anthrazit" aria-hidden="true"></canvas>Anthrazit</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-fuge" value="schwarz"><span><canvas class="tool-fliesen__sw" data-sw="fuge:schwarz" aria-hidden="true"></canvas>Schwarz</span></label>
+              <label class="choice choice--sw"><input type="radio" name="fp-fuge" value="beige"><span><canvas class="tool-fliesen__sw" data-sw="fuge:beige" aria-hidden="true"></canvas>Beige</span></label>
+            </div>
+            <p class="tool-fliesen__sub" id="fp-sub-breite">Breite der Fuge</p>
+            <div class="choices" role="radiogroup" aria-labelledby="fp-sub-breite">
+              <label class="choice choice--col"><input type="radio" name="fp-breite" value="schmal" checked><span>Schmal<small class="tool-fliesen__size">Vorschau: ca. 2 mm</small></span></label>
+              <label class="choice choice--col"><input type="radio" name="fp-breite" value="normal"><span>Normal<small class="tool-fliesen__size">Vorschau: ca. 4 mm</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="tool-fliesen__step tool-fliesen__result" data-fp-step="6" role="group" aria-labelledby="fp-q6">
+            <h3 class="tool-fliesen__q" id="fp-q6" tabindex="-1">Ihre Auswahl</h3>
+            <p class="tool-fliesen__summary" aria-live="polite"></p>
+
+            <div class="tool-fliesen__calc stack">
+              <p><strong>Fliesenbedarf berechnen</strong></p>
+              <div class="field">
+                <label for="fp-flaeche">Fläche in Quadratmetern</label>
+                <input id="fp-flaeche" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="zum Beispiel 8,5">
+              </div>
+              <p class="tool-fliesen__need" aria-live="polite"></p>
+              <p class="small muted">Richtwert für den Verschnitt: Raster, Halb- und Drittelverband sowie senkrecht gestapelt 10 %, Wilder Verband 12 %, Sechseck 12 %, Diagonal und Fischgrät 15 %. Der genaue Bedarf hängt von Zuschnitt, Ecken und Nischen ab und ergibt sich erst aus dem Aufmaß vor Ort. <span class="todo">[KUNDE: Prozentwerte für Verschnitt bestätigen]</span></p>
+            </div>
+
+            <div class="btn-row tool-fliesen__actions">
+              <a class="btn" href="/kontakt/?leistung=fliesen#anfrage" data-fp-anfrage>Mit dieser Auswahl anfragen</a>
+              <a class="btn btn--call" href="tel:{{PHONE_TEL}}">{{PHONE}} anrufen</a>
+              <button type="button" class="btn btn--ghost" data-fp-print>Auswahl drucken</button>
+            </div>
+
+            <aside class="note">
+              <p>Farben am Bildschirm weichen ab. Echte Muster zeigen wir Ihnen bei der Besichtigung.</p>
+              <p><span class="todo">[KUNDE: Gibt es einen Partner-Schauraum in Graz? Dann hier nennen.]</span></p>
+            </aside>
+          </div>
+
+          <div class="tool-fliesen__nav">
+            <button type="button" class="btn btn--ghost" data-fp-back hidden>Zurück</button>
+            <button type="button" class="btn btn--ghost" data-fp-restart hidden>Auswahl ändern</button>
+            <button type="button" class="btn" data-fp-next>Weiter</button>
+          </div>
+
+          <noscript><p class="note">Für die Vorschau braucht der Fliesen-Planer JavaScript. Sie können uns Ihre Wünsche aber jederzeit telefonisch unter {{PHONE}} oder über das Anfrageformular schicken.</p></noscript>
+        </div>
+      </div>
+
+      <div class="tool-fliesen__printout" aria-hidden="true">
+        <p class="tool-fliesen__printtitle">Steyrer Bau: Ihre Fliesenauswahl</p>
+        <img class="tool-fliesen__printimg" alt="Vorschau der gewählten Fliesen, Ausschnitt 2 x 2 Meter" width="600" height="600">
+        <p>Ausschnitt 2 x 2 m, maßstäblich gezeichnet. Farben am Bildschirm und im Druck weichen ab.</p>
+        <p class="tool-fliesen__printsum"></p>
+        <p class="tool-fliesen__printneed"></p>
+        <p>Fragen oder Anfrage: {{PHONE}}, {{EMAIL}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tool-fliesen-kunden">
+  <div class="container">
+    <div class="section-head stack">
+      <h2>So sieht es bei echten Kunden aus</h2>
+      <p class="lead">Eine Vorschau ersetzt kein Foto. Hier zeigen wir Flächen, die wir verlegt haben, damit Sie Format, Muster und Fuge in einem echten Raum sehen.</p>
+    </div>
+    <div class="tool-fliesen-kunden__grid">
+      <figure>
+        <div class="ph" data-ratio="3:2" role="img" aria-label="Platzhalter für Projektfoto"><span>Foto folgt: Badboden in Betonoptik, Großformat, schmale Fuge (Querformat)</span></div>
+        <figcaption>Betonoptik im Bad</figcaption>
+      </figure>
+      <figure>
+        <div class="ph" data-ratio="3:2" role="img" aria-label="Platzhalter für Projektfoto"><span>Foto folgt: Duschwand mit Metrofliesen im Halbverband (Querformat)</span></div>
+        <figcaption>Metrofliesen an der Duschwand</figcaption>
+      </figure>
+      <figure>
+        <div class="ph" data-ratio="3:2" role="img" aria-label="Platzhalter für Projektfoto"><span>Foto folgt: Wohnraum mit Fliesen in Holzoptik, Fischgrät (Querformat)</span></div>
+        <figcaption>Holzoptik im Wohnraum</figcaption>
+      </figure>
+    </div>
+    <p class="tool-fliesen-kunden__note"><span class="todo">[KUNDE: eigene Projektfotos je Optik liefern, danach nach Optik filterbar]</span></p>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container split split--5-7">
+    <div class="split__a section-head stack">
+      <h2>Was wir vor dem Verlegen prüfen</h2>
+      <p class="lead">Die schönste Fliese hält nur so gut wie das, was darunter liegt. Als Fliesenlegermeisterbetrieb schauen wir deshalb zuerst auf Untergrund, Einsatzort und Format.</p>
+    </div>
+    <div class="split__b prose">
+      <h3>Untergrund und Format</h3>
+      <p>Große Formate wie 60 x 120 cm oder Großformat-Platten brauchen einen sehr ebenen Untergrund, sonst stehen Kanten über. Wir prüfen Ebenheit, Festigkeit und Feuchte und sagen Ihnen vorher, ob ausgeglichen werden muss.</p>
+      <h3>Nassbereich und Abdichtung</h3>
+      <p>In Dusche und Bad ist die Abdichtung unter der Fliese entscheidend. Sie wird vor dem Verlegen fachgerecht aufgebracht, besonders an Ecken, Rohrdurchführungen und beim Bodenablauf.</p>
+      <h3>Rutschhemmung und Außenbereich</h3>
+      <p>Am Duschboden, auf Stufen und im Freien sollte die Oberfläche rutschhemmend sein. Auf Terrasse und Balkon kommen nur frostsichere Fliesen mit ausreichendem Gefälle in Frage.</p>
+      <h3>Muster und Material</h3>
+      <p>Diagonal und Fischgrät wirken lebendig, brauchen aber mehr Zuschnitt und damit mehr Material und Arbeitszeit. Das berücksichtigen wir im Angebot, damit es später keine Überraschung gibt.</p>
+      <p>Mehr zu unserer Arbeit: <a href="/leistungen/fliesenleger/">Fliesenleger in Graz</a> und <a href="/leistungen/badsanierung/">Badsanierung aus einer Hand</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head stack">
+      <h2>Vom Planer zur fertigen Fläche</h2>
+      <p class="lead">Ihre Auswahl ist ein guter Ausgangspunkt für das Gespräch. Festlegen müssen Sie sich damit noch nicht.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3 class="step__title">Auswahl senden oder anrufen</h3><p>Schicken Sie uns Ihre Auswahl mit einem Klick über das Formular oder rufen Sie uns an. Wir melden uns und vereinbaren einen Termin.</p></li>
+      <li class="step"><h3 class="step__title">Besichtigung und Aufmaß</h3><p>Wir sehen uns Raum und Untergrund an, messen auf und zeigen Ihnen echte Fliesenmuster, damit Sie Farbe und Oberfläche bei Tageslicht beurteilen können.</p></li>
+      <li class="step"><h3 class="step__title">Schriftliches Angebot</h3><p>Sie bekommen ein nachvollziehbares Angebot mit Material, Verlegemuster und allen nötigen Vorarbeiten wie Ausgleich oder Abdichtung.</p></li>
+      <li class="step"><h3 class="step__title">Verlegen und übergeben</h3><p>Wir decken Möbel und angrenzende Böden ab, verlegen sauber und übergeben besenrein. Übrige Fliesen sollten Sie für spätere Reparaturen aufheben.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container container--narrow">
+    <div class="section-head stack">
+      <h2>Häufige Fragen zum Fliesen-Planer</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq"><summary>Zeigt die Vorschau die echten Farben?</summary><div class="faq__a"><p>Nur annähernd. Jeder Bildschirm stellt Farben etwas anders dar, und Oberflächen wie Glanz oder Struktur wirken erst in echt. Die Vorschau hilft beim Vergleichen von Format, Muster und Fuge. Echte Muster zeigen wir Ihnen bei der Besichtigung.</p></div></details>
+      <details class="faq"><summary>Wie genau ist der berechnete Fliesenbedarf?</summary><div class="faq__a"><p>Es ist ein Richtwert: Fläche plus üblicher Verschnitt für das gewählte Muster. Der tatsächliche Bedarf hängt vom Grundriss, von Ecken, Nischen, Türöffnungen und vom Format ab. Die genaue Menge ermitteln wir beim Aufmaß vor Ort.</p></div></details>
+      <details class="faq"><summary>Warum brauchen Fischgrät und Diagonal mehr Fliesen?</summary><div class="faq__a"><p>Bei beiden Mustern laufen die Fliesen schräg zur Wand. Am Rand muss deshalb fast jede Fliese zugeschnitten werden, und die Reststücke lassen sich seltener weiterverwenden. Das bedeutet mehr Material und mehr Arbeitszeit als bei einem Raster.</p></div></details>
+      <details class="faq"><summary>Werden meine Angaben gespeichert?</summary><div class="faq__a"><p>Nein. Der Planer rechnet und zeichnet nur in Ihrem Browser. Erst wenn Sie auf „Mit dieser Auswahl anfragen“ klicken und das Formular absenden, erhalten wir Ihre Auswahl.</p></div></details>
+      <details class="faq"><summary>Muss ich mich mit der Auswahl schon festlegen?</summary><div class="faq__a"><p>Nein. Die Auswahl zeigt uns, in welche Richtung Ihre Vorstellung geht. Beim Termin vor Ort besprechen wir, was zu Raum, Untergrund und Nutzung passt, und Sie können alles noch ändern.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- include:wege -->
