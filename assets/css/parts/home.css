@@ -17,8 +17,3 @@
 .home-projects .ba { margin: 0; }
 @media (min-width: 900px) { .home-projects { grid-template-columns: repeat(3, 1fr); } }
 
-.home-founder .home-quals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fuge); }
-.home-founder .home-quals li { display: grid; grid-template-columns: 1fr; gap: .2rem; padding: .9rem 0; border-bottom: 1px solid var(--fuge); }
-.home-founder .home-quals strong { font-family: var(--font-head); color: var(--graphit); }
-.home-founder .home-quals span { color: var(--beton); }
-@media (min-width: 760px) { .home-founder .home-quals li { grid-template-columns: 17rem 1fr; gap: 1.5rem; } }

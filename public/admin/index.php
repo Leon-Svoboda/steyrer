@@ -393,7 +393,7 @@ function sba_seite_kopf(string $titel, bool $nav, string $aktiv = ''): void
         . '</head><body class="adm">';
     echo '<a class="skip" href="#inhalt">Zum Inhalt</a>';
     echo '<header class="adm-head"><div class="adm-head__inner">';
-    echo '<a class="adm-brand" href="/admin/"><img src="/assets/img/logo-steyrer-bau.jpg" alt="Steyrer Bau" width="482" height="99"><span>Dashboard</span></a>';
+    echo '<a class="adm-brand" href="/admin/"><img src="/assets/img/logo-steyrer-bau.png" alt="Steyrer Bau" width="600" height="175"><span>Dashboard</span></a>';
     if ($nav) {
         echo '<nav class="adm-nav" aria-label="Dashboard">';
         foreach (SBA_ANSICHTEN as $k => $label) {

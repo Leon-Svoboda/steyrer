@@ -2,14 +2,14 @@
 :root {
   --kalk: #F6F7F5;
   --weiss: #FFFFFF;
-  --graphit: #232A2E;
-  --graphit-tief: #171C1F;
+  --graphit: #3A444C;      /* Schiefergrau aus dem Logo (STEYRER, Piktogramme) */
+  --graphit-tief: #283037;
   --beton: #5F6769;
   --fuge: #D3D8D6;
   --fuge-dunkel: #858E8C;
-  --rot: #D0121D;          /* Logorot, dunklere Stufe: 5,5:1 auf Weiß */
-  --rot-dunkel: #A80E17;
-  --rot-logo: #F11B27;     /* exakte Logofarbe, nur Grafik (Reglergriff) */
+  --rot: #C01012;          /* Logorot (bau, Pinselring, Linien): 6,3:1 auf Weiß */
+  --rot-dunkel: #980D10;
+  --rot-logo: #C01012;
   --font-head: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --container: 1240px;
@@ -119,8 +119,8 @@ address { font-style: normal; }
 .header__inner { display: flex; align-items: center; gap: 20px; min-height: 92px; transition: min-height .2s ease; }
 .site-header.is-scrolled .header__inner { min-height: 70px; }
 .brand { flex: 0 0 auto; display: block; line-height: 0; }
-.brand img { width: 244px; height: auto; transition: width .2s ease; mix-blend-mode: multiply; }
-.site-header.is-scrolled .brand img { width: 196px; }
+.brand img { width: 236px; height: auto; transition: width .2s ease; }
+.site-header.is-scrolled .brand img { width: 184px; }
 .nav { margin-left: auto; }
 .nav__list { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .nav__item { position: relative; }
@@ -169,7 +169,7 @@ address { font-style: normal; }
   .header__call-m { display: inline-flex; }
   .header__inner { min-height: 70px; gap: 10px; }
   .site-header.is-scrolled .header__inner { min-height: 62px; }
-  .brand img, .site-header.is-scrolled .brand img { width: 150px; }
+  .brand img, .site-header.is-scrolled .brand img { width: 158px; }
   .header__actions { gap: 8px; }
   .header__menu, .header__call-m { padding: 0 12px; }
 }
@@ -527,7 +527,7 @@ p.todo { display: inline-block; }
 @media (min-width: 1100px) { .footer__grid { grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr; gap: 40px; } }
 .footer__brand > * + * { margin-top: 18px; }
 .footer__logo { display: inline-block; background: #fff; padding: 12px 16px 10px; line-height: 0; }
-.footer__logo img { width: 210px; }
+.footer__logo img { width: 230px; }
 .footer__h { font: 680 1.125rem/1.2 var(--font-head); font-stretch: 112%; color: #fff; margin-bottom: 14px; }
 .footer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer__phone { font-weight: 700; font-variant-numeric: tabular-nums; }

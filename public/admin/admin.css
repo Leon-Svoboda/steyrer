@@ -12,7 +12,7 @@
 .adm-head { background: var(--weiss); border-bottom: 1px solid var(--fuge); }
 .adm-head__inner { max-width: 1320px; margin-inline: auto; padding: 0 var(--gutter); display: flex; align-items: center; gap: 28px; min-height: 72px; }
 .adm-brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; color: var(--graphit); min-height: 48px; flex: none; }
-.adm-brand img { width: auto; height: 30px; }
+.adm-brand img { width: auto; height: 46px; }
 .adm-brand span { font-family: var(--font-head); font-weight: 680; font-stretch: 112%; font-size: 1rem; padding-left: 14px; border-left: 1px solid var(--fuge); line-height: 30px; }
 .adm-brand:hover { color: var(--graphit); }
 .adm-nav { display: flex; align-items: stretch; gap: 4px; margin-left: auto; }
@@ -269,7 +269,7 @@
 @media (max-width: 479px) {
   .facts > div { grid-template-columns: 6.5rem 1fr; }
   .req__row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 12px; }
-  .adm-brand img { height: 24px; }
+  .adm-brand img { height: 36px; }
   .adm-nav a { padding: 0 8px; font-size: .9375rem; }
   .adm-brand span { padding-left: 10px; }
   .adm-brand { gap: 10px; }

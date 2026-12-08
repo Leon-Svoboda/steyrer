@@ -54,8 +54,8 @@ function sb_kontakt_fehler(string $msg, int $status): never
     header('Cache-Control: no-store');
     echo '<!DOCTYPE html><html lang="de-AT"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Steyrer Bau</title></head>'
-        . '<body style="font-family:sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#232A2E;background:#F6F7F5">'
-        . '<p>' . steyrer_e($msg) . '</p><p><a href="/" style="color:#A80E17">Zur Startseite</a></p></body></html>';
+        . '<body style="font-family:sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#3A444C;background:#F6F7F5">'
+        . '<p>' . steyrer_e($msg) . '</p><p><a href="/" style="color:#C01012">Zur Startseite</a></p></body></html>';
     exit;
 }
 
@@ -129,7 +129,7 @@ function sb_kontakt_bestaetigungsseite(string $aktion, string $token): never
         . '<title>' . steyrer_e($titel) . ' | Steyrer Bau</title>'
         . '<link rel="icon" href="/assets/img/favicon.png" type="image/png"><link rel="stylesheet" href="/assets/css/style.css"></head>'
         . '<body><header class="site-header"><div class="container header__wrap header__inner">'
-        . '<a class="brand" href="/"><img src="/assets/img/logo-steyrer-bau.jpg" alt="Steyrer Bau, Maler &amp; Fliesenleger GmbH" width="482" height="99"></a>'
+        . '<a class="brand" href="/"><img src="/assets/img/logo-steyrer-bau.png" alt="Steyrer-bau.at, Maler &amp; Fliesenleger: Sanierung aus einer Hand, seit 2004" width="600" height="175"></a>'
         . '</div></header><main id="inhalt" class="section"><div class="container container--narrow stack">'
         . '<h1>' . steyrer_e($titel) . '</h1><p class="lead">' . steyrer_e($text) . '</p>'
         . '<form method="post" action="/api/kontakt.php" class="btn-row">'

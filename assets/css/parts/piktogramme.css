@@ -1,0 +1,52 @@
+/* Piktogramme wie auf Briefpapier und Visitenkarte (assets/img/piktogramme.svg) */
+.pikto { display: block; width: 48px; height: 48px; flex: none; color: var(--graphit); overflow: visible; }
+
+/* Leistungsband: sechs Leistungen mit senkrechten Trennlinien und roter Linie darunter (wie Briefpapier) */
+.leistungsband { background: var(--weiss); padding: clamp(30px, 4vw, 48px) 0 clamp(26px, 3.4vw, 40px); }
+.leistungsband__clip { overflow: hidden; border-bottom: 3px solid var(--rot); padding-bottom: clamp(20px, 2.6vw, 28px); }
+.leistungsband__list {
+  list-style: none; margin: 0 0 0 -1px; padding: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 26px;
+}
+@media (min-width: 560px) { .leistungsband__list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 980px) { .leistungsband__list { grid-template-columns: repeat(6, 1fr); } }
+/* Trennlinie links an jedem Eintrag; die der ersten Spalte liegt bei -1px und wird abgeschnitten */
+.leistungsband__item { border-left: 1px solid var(--fuge); display: flex; }
+.leistungsband__item a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 4px 10px;
+  color: var(--graphit); text-decoration: none; text-align: center;
+  font: 700 .875rem/1.3 var(--font-head); letter-spacing: .03em; text-transform: uppercase; hyphens: auto;
+}
+.leistungsband__item .pikto { width: 52px; height: 52px; transition: transform .15s ease; }
+.leistungsband__item a:hover, .leistungsband__item a:focus-visible { color: var(--rot); }
+.leistungsband__item a:hover .pikto { transform: translateY(-3px); }
+.leistungsband__item a:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+@media (prefers-reduced-motion: reduce) { .leistungsband__item .pikto { transition: none; } .leistungsband__item a:hover .pikto { transform: none; } }
+
+/* Qualifikationen: acht Piktogramme wie auf der Visitenkarte */
+.berufe {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 18px;
+}
+@media (min-width: 640px) { .berufe { grid-template-columns: repeat(4, 1fr); } }
+.berufe li {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  font: 700 .8125rem/1.3 var(--font-head); letter-spacing: .03em; text-transform: uppercase; color: var(--graphit); hyphens: manual;
+}
+.berufe .pikto { width: 50px; height: 50px; }
+.berufe abbr { text-decoration: none; cursor: help; }
+.section--dark .berufe li, .section--dark .berufe .pikto { color: #fff; }
+
+/* Unterzeile im Stil von Logo und Visitenkarte: Versalien, gesperrt, rote Linie */
+.tagline {
+  display: inline-block; margin: 0; padding-top: 10px; border-top: 2px solid var(--rot);
+  font: 700 .8125rem/1.5 var(--font-head); letter-spacing: .22em; text-transform: uppercase; color: var(--graphit);
+}
+
+/* Name wie auf der Visitenkarte: normal geschrieben, darunter rote Linie und gesperrte Unterzeile */
+.visitenkarte { display: grid; justify-items: start; gap: 8px; }
+.visitenkarte__name { margin: 0; font: 650 1.25rem/1.3 var(--font-head); color: var(--graphit); }
+
+@media print { .leistungsband { display: none !important; } }
+.berufe + .points { margin-top: clamp(44px, 5.5vw, 72px); }
+.home-founder .berufe { margin-block: 10px 6px; }

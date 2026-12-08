@@ -1,6 +1,6 @@
 # Steyrer Bau – neue Website (Fokus Graz)
 
-Umsetzung des Website-Plans (`Steyrer-Bau-Website-Plan.md`, liegt nicht im Repository): 28 Seiten plus Fehlerseite (404), Design-System „Frisch ausgemalt“, bestehendes Logo unverändert.
+Umsetzung des Website-Plans (`Steyrer-Bau-Website-Plan.md`, liegt nicht im Repository): 28 Seiten plus Fehlerseite (404), Design-System „Frisch ausgemalt“ in den Farben des neuen Logos (Rot #C01012, Schiefergrau #3A444C).
 Statische Seiten (schnell, sicher) plus ein kleines PHP-Backend für Anfragen, E-Mail-Adressen und das Dashboard.
 
 ## Ansehen (lokal)
@@ -53,6 +53,9 @@ Login mit Passwort-Hash, Sperre nach 5 Fehlversuchen für 15 min, Abmeldung nach
 - `public/` wird 1:1 ins Webroot kopiert: `anfrage.php`, `api/` (lib.php, config.php, kontakt.php, event.php), `admin/`, `.htaccess`, `.user.ini`
   (bei `python3 build.py --statisch` nicht, siehe „Vorschau auf Vercel“)
 - `vercel.json` Einstellungen für die Vorschau auf Vercel; `src/pages/404.html` wird zu `site/404.html` (Fehlerseite für Vercel und Apache)
+- Logo `assets/img/logo-steyrer-bau.png`: aus „Maler & Fliesenleger.pdf“ (Rasterbild 2172 × 724) freigestellt; Favicon und Apple-Touch-Icon aus dem Bildzeichen.
+- Piktogramme `assets/img/piktogramme.svg` (SVG-Sprite, nachgezeichnet nach Briefpapier und Visitenkarte): Leistungsband `src/partials/leistungsband.html`
+  (Startseite unter dem Hero, alle anderen Seiten über dem Footer) und Qualifikationen `src/partials/berufe.html` (Startseite, Über uns).
 - Schriften lokal in `assets/fonts/`: Archivo und Atkinson Hyperlegible Next (SIL Open Font License 1.1, Lizenztexte daneben)
 - `build.py` Header, Footer, Breadcrumbs, Kontaktblock, SEO (Title, Description, Canonical, JSON-LD), sitemap.xml, robots.txt, Linkprüfung
 - Telefonnummer, Adressen, Zeiten zentral in `build.py` (TOKENS) ändern, z. B. sobald die Grazer 0316-Nummer da ist

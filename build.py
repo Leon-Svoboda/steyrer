@@ -37,7 +37,9 @@ TOKENS = {
     "GRAZ_ADDRESS": '<span class="todo">[KUNDE: Adresse Standort Graz]</span>',
     "STP_ADDRESS": "Rotheau 2, 3153 Rotheau",
     "CONTACT_NAME": "Manfred Steyrer",
+    "CONTACT_TITEL": "Dipl. Bw. Manfred Steyrer, MBA MSc",  # wie auf der Visitenkarte
     "CONTACT_ROLE": "Geschäftsführer",
+    "CONTACT_FACH": "Sachverständiger &amp; Bauleiter",
     "YEAR": str(datetime.date.today().year),
 }
 
@@ -89,7 +91,7 @@ NO_POPUPS = {"/kontakt/", "/danke/", "/impressum/", "/datenschutz/", "/agb/", "/
 
 PARENTS = {"leistungen": ("Leistungen", "/leistungen/"), "referenzen": ("Referenzen", "/referenzen/")}
 
-LOGO = '<img src="/assets/img/logo-steyrer-bau.jpg" alt="Steyrer Bau, Maler &amp; Fliesenleger GmbH" width="482" height="99"{extra}>'
+LOGO = '<img src="/assets/img/logo-steyrer-bau.png" alt="Steyrer-bau.at, Maler &amp; Fliesenleger: Sanierung aus einer Hand, seit 2004" width="600" height="175"{extra}>'
 
 
 def esc(s):
@@ -285,10 +287,11 @@ def org_graph():
         {
             "@type": "Organization", "@id": org_id, "name": "Steyrer Bau",
             "legalName": "Steyrer Malerei & Fliesenleger GmbH", "url": BASE_URL + "/",
-            "logo": BASE_URL + "/assets/img/logo-steyrer-bau.jpg", "foundingDate": "2004",
+            "logo": BASE_URL + "/assets/img/logo-steyrer-bau.png", "foundingDate": "2004",
             "email": TOKENS["EMAIL"], "telephone": TOKENS["PHONE_TEL"],
             "vatID": "ATU66061227", "award": "1. Platz Österreichischer Fassadenpreis 2016",
-            "founder": {"@type": "Person", "name": "Manfred Steyrer"},
+            "founder": {"@type": "Person", "name": "Manfred Steyrer", "honorificPrefix": "Dipl. Bw.", "honorificSuffix": "MBA MSc",
+                        "jobTitle": "Sachverständiger und Bauleiter"},
         },
         {
             "@type": "HomeAndConstructionBusiness", "@id": BASE_URL + "/standorte/st-poelten/#standort",
@@ -466,6 +469,7 @@ def build(statisch=False):
 {body}
 {cb}
 </main>
+{'' if url == '/' else include('<!-- include:leistungsband -->')}
 {FOOTER}
 {callbar_html(anfrage_href)}
 <script src="/assets/js/site.js?v={ver}" defer></script>
