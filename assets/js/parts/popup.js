@@ -52,6 +52,9 @@
     return window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '';
   }
 
+  /* Statische Vorschau ohne PHP (build.py --statisch, z. B. Vercel): kein /api/, also nichts senden */
+  var STATISCH = doc.documentElement.hasAttribute('data-statisch');
+
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
@@ -82,7 +85,7 @@
   function track(variante, typ) {
     if (testMode) return;
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon('/api/event.php', new URLSearchParams({ variante: variante, typ: typ }));
+      if (!STATISCH && navigator.sendBeacon) navigator.sendBeacon('/api/event.php', new URLSearchParams({ variante: variante, typ: typ }));
     } catch (e) { /* egal */ }
     window.dataLayer.push({ event: typ === 'view' ? 'popup_view' : 'popup_close', popup: variante });
   }
@@ -164,6 +167,9 @@
       if (!validEmail(email)) { setError('Diese E-Mail-Adresse scheint unvollständig. Bitte prüfen Sie sie, zum Beispiel: name@beispiel.at'); input.focus(); return; }
       setError('');
 
+      /* Statische Vorschau: Adresse nicht senden, keinen Versand vortäuschen, die Checkliste gleich direkt anbieten */
+      if (STATISCH) { opts.done(email, 'nein', CHECKLISTE, true); return; }
+
       var fd = new FormData();
       var h = herkunft();
       fd.append('email', email);
@@ -236,11 +242,13 @@
       '</form>';
   }
 
-  function doneHtml(prefix, email, tipps, link) {
+  function doneHtml(prefix, email, tipps, link, statisch) {
     return '' +
       '<div class="sb-done">' +
-        '<h2 class="sb-done__title" id="' + prefix + '-title" tabindex="-1">Danke!</h2>' +
-        '<p class="sb-done__mail">Die Checkliste ist unterwegs an <strong>' + esc(email) + '</strong>.</p>' +
+        '<h2 class="sb-done__title" id="' + prefix + '-title" tabindex="-1">' + (statisch ? 'Ihre Checkliste' : 'Danke!') + '</h2>' +
+        (statisch
+          ? '<p class="sb-done__mail">Diese Vorschau der Website verschickt noch keine E-Mails. Öffnen Sie die Checkliste einfach gleich hier.</p>'
+          : '<p class="sb-done__mail">Die Checkliste ist unterwegs an <strong>' + esc(email) + '</strong>.</p>') +
         '<a class="btn' + (prefix === 'sb-pop' ? ' btn--lg' : '') + '" href="' + esc(link) + '">Checkliste jetzt öffnen</a>' +
         (tipps === 'unbestaetigt' ? '<p class="sb-done__tipps">Bitte bestätigen Sie noch den Link in der E-Mail.</p>' : '') +
         (phone() ? '<p>' + phoneHtml('Lieber gleich persönlich sprechen?') + '</p>' : '') +
@@ -326,15 +334,15 @@
       form: el.querySelector('form'),
       variante: 'exit',
       shownAt: function () { return exitShownAt; },
-      done: function (email, tipps, link) {
+      done: function (email, tipps, link, statisch) {
         exitSubmitted = true;
         var main = el.querySelector('.sb-pop__main');
-        main.innerHTML = doneHtml('sb-pop', email, tipps, link) +
+        main.innerHTML = doneHtml('sb-pop', email, tipps, link, statisch) +
           '<div class="sb-pop__actions"><button type="button" class="sb-textbtn" data-sb-close>Zurück zur Seite</button></div>';
         dialog.removeAttribute('aria-describedby');
         var t = main.querySelector('.sb-done__title');
         if (t) t.focus();
-        announce('Danke! Die Checkliste ist unterwegs an ' + email + '.');
+        announce(statisch ? 'Diese Vorschau verschickt keine E-Mails. Die Checkliste können Sie direkt öffnen.' : 'Danke! Die Checkliste ist unterwegs an ' + email + '.');
       }
     });
     return el;
@@ -493,15 +501,15 @@
       form: el.querySelector('form'),
       variante: 'slide',
       shownAt: function () { return slideShownAt; },
-      done: function (email, tipps, link) {
+      done: function (email, tipps, link, statisch) {
         slideSubmitted = true;
         var keep = el.querySelector('.sb-slide__close');
         el.innerHTML = '';
         el.appendChild(keep);
-        el.insertAdjacentHTML('beforeend', doneHtml('sb-slide', email, tipps, link));
+        el.insertAdjacentHTML('beforeend', doneHtml('sb-slide', email, tipps, link, statisch));
         var t = el.querySelector('.sb-done__title');
         if (t) t.focus({ preventScroll: true });
-        announce('Danke! Die Checkliste ist unterwegs an ' + email + '.');
+        announce(statisch ? 'Diese Vorschau verschickt keine E-Mails. Die Checkliste können Sie direkt öffnen.' : 'Danke! Die Checkliste ist unterwegs an ' + email + '.');
       }
     });
     return el;

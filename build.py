@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Steyrer Bau – statischer Build.
 
-Aufruf:   python3 build.py            -> erzeugt ./site/
+Aufruf:   python3 build.py              -> erzeugt ./site/ für einen PHP-Webspace (mit Anfrage-Versand, E-Mail-Kontakten, Dashboard)
+          python3 build.py --statisch   -> ./site/ ohne PHP-Teil, als Vorschau auf Hosts ohne PHP (Vercel, siehe vercel.json):
+                                           Formular und E-Mail-Fenster senden dort nichts, sondern bieten Anruf, vorbereitete
+                                           E-Mail bzw. die Checkliste direkt an; alle Seiten bekommen "noindex".
 Vorschau: cd site && python3 -m http.server 8080  -> http://localhost:8080
-Seiten:   src/pages/**.html  (Front Matter + <section>-Inhalt, siehe COMPONENTS.md)
+Seiten:   src/pages/**.html  (Front Matter + <section>-Inhalt, siehe COMPONENTS.md); src/pages/404.html wird zu site/404.html
 """
 import datetime
 import hashlib
@@ -327,10 +330,15 @@ def tokens(text):
     return text
 
 
+def nur_fuer_php(rel):
+    """Dateien aus public/, die nur auf einem PHP-Server Sinn ergeben: fehlen bei --statisch (sonst läge dort Quelltext offen)."""
+    return rel.suffix == ".php" or rel.name in (".htaccess", ".user.ini") or rel.parts[0] in ("admin", "api")
+
+
 WARN = []
 
 
-def build():
+def build(statisch=False):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
@@ -352,6 +360,8 @@ def build():
     if PUBLIC.exists():
         for f in PUBLIC.rglob("*"):
             if f.is_file():
+                if statisch and nur_fuer_php(f.relative_to(PUBLIC)):
+                    continue
                 dst = OUT / f.relative_to(PUBLIC)
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, dst)
@@ -378,6 +388,7 @@ def build():
         if desc and not (110 <= len(desc) <= 170):
             WARN.append(f"{rel}: Description {len(desc)} Zeichen (ca. 150)")
         active = meta.get("nav", "")
+        is_404 = url == "/404/"  # Fehlerseite: liegt als /404.html im Webroot, wird unter beliebigen Adressen ausgeliefert
         noindex = meta.get("noindex", "").lower() in ("ja", "yes", "true")
         popups_on = url not in NO_POPUPS and meta.get("popups", "ja").lower() not in ("nein", "no", "false")
         show_cb = meta.get("kontaktblock", "ja").lower() not in ("nein", "no", "false")
@@ -390,7 +401,7 @@ def build():
             WARN.append(f"{rel}: {h1s} x <h1> (genau 1 erwartet)")
 
         crumbs_html, crumb_ld = "", None
-        if url != "/":
+        if url != "/" and not is_404:
             trail = [("Startseite", "/")]
             first = url.strip("/").split("/")[0]
             if first in PARENTS and url != PARENTS[first][1]:
@@ -408,8 +419,9 @@ def build():
             cb = include("<!-- include:kontaktblock -->").replace('href="/kontakt/#anfrage"', f'href="{anfrage_href}"')
 
         graph = org_graph()
-        graph.append({"@type": "WebPage", "@id": BASE_URL + url, "url": BASE_URL + url, "name": title,
-                      "description": desc, "inLanguage": "de-AT", "isPartOf": {"@id": BASE_URL + "/#organisation"}})
+        if not is_404:
+            graph.append({"@type": "WebPage", "@id": BASE_URL + url, "url": BASE_URL + url, "name": title,
+                          "description": desc, "inLanguage": "de-AT", "isPartOf": {"@id": BASE_URL + "/#organisation"}})
         if crumb_ld:
             graph.append(crumb_ld)
         fq = faq_schema(body)
@@ -422,20 +434,20 @@ def build():
             gtm = f'<script>window.STEYRER_GTM="{GTM_ID}";</script>'
 
         doc = f'''<!DOCTYPE html>
-<html lang="de-AT">
+<html lang="de-AT"{' data-statisch' if statisch else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{BASE_URL}{url}">
-{'<meta name="robots" content="noindex, follow">' if noindex else ''}
+{'' if is_404 else f'<link rel="canonical" href="{BASE_URL}{url}">'}
+{'<meta name="robots" content="noindex, follow">' if noindex or statisch else ''}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
 <meta property="og:site_name" content="Steyrer Bau">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{BASE_URL}{url}">
+{'' if is_404 else f'<meta property="og:url" content="{BASE_URL}{url}">'}
 <meta property="og:image" content="{BASE_URL}/assets/img/projekte/villa-loosdorf-fassade-1.jpg">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
@@ -465,7 +477,10 @@ def build():
         left = set(re.findall(r"\{\{[A-Z_]+\}\}", doc)) | set(re.findall(r"<!--\s*include:[\w\-]+\s*-->", doc))
         if left:
             WARN.append(f"{rel}: unaufgelöst {sorted(left)}")
-        target = OUT / url.strip("/") / "index.html" if url != "/" else OUT / "index.html"
+        if is_404:
+            target = OUT / "404.html"
+        else:
+            target = OUT / url.strip("/") / "index.html" if url != "/" else OUT / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(doc, encoding="utf-8")
         ids_by_url[url] = set(re.findall(r'\sid="([^"]+)"', doc))
@@ -502,11 +517,15 @@ def build():
             break
         except OSError:
             continue
-    print(f"Build fertig: {len(pages)} Seiten -> {FINAL}")
+    print(f"Build fertig: {len(pages)} Seiten -> {FINAL}" + (" (statisch, ohne PHP-Teil)" if statisch else ""))
     for w in sorted(set(WARN)):
         print("  WARNUNG:", w)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(build())
+    args = sys.argv[1:]
+    unbekannt = [a for a in args if a != "--statisch"]
+    if unbekannt:
+        sys.exit(f"Unbekannte Option: {' '.join(unbekannt)}  (erlaubt: --statisch)")
+    sys.exit(build(statisch="--statisch" in args))

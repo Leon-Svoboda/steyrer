@@ -1,6 +1,6 @@
 # Steyrer Bau – neue Website (Fokus Graz)
 
-Umsetzung des Website-Plans (`Steyrer-Bau-Website-Plan.md`, liegt nicht im Repository): 28 Seiten, Design-System „Frisch ausgemalt“, bestehendes Logo unverändert.
+Umsetzung des Website-Plans (`Steyrer-Bau-Website-Plan.md`, liegt nicht im Repository): 28 Seiten plus Fehlerseite (404), Design-System „Frisch ausgemalt“, bestehendes Logo unverändert.
 Statische Seiten (schnell, sicher) plus ein kleines PHP-Backend für Anfragen, E-Mail-Adressen und das Dashboard.
 
 ## Ansehen (lokal)
@@ -51,11 +51,24 @@ Login mit Passwort-Hash, Sperre nach 5 Fehlversuchen für 15 min, Abmeldung nach
 - `assets/css/base.css` Design-System, `assets/css/parts/` seitenspezifisch (u. a. `popup.css`, `checkliste.css`)
 - `assets/js/main.js` Header, Menü, Vorher-Nachher-Regler, Filter, Einwilligung; `assets/js/parts/` Formular, Tools, `popup.js`
 - `public/` wird 1:1 ins Webroot kopiert: `anfrage.php`, `api/` (lib.php, config.php, kontakt.php, event.php), `admin/`, `.htaccess`, `.user.ini`
+  (bei `python3 build.py --statisch` nicht, siehe „Vorschau auf Vercel“)
+- `vercel.json` Einstellungen für die Vorschau auf Vercel; `src/pages/404.html` wird zu `site/404.html` (Fehlerseite für Vercel und Apache)
 - Schriften lokal in `assets/fonts/`: Archivo und Atkinson Hyperlegible Next (SIL Open Font License 1.1, Lizenztexte daneben)
 - `build.py` Header, Footer, Breadcrumbs, Kontaktblock, SEO (Title, Description, Canonical, JSON-LD), sitemap.xml, robots.txt, Linkprüfung
 - Telefonnummer, Adressen, Zeiten zentral in `build.py` (TOKENS) ändern, z. B. sobald die Grazer 0316-Nummer da ist
 - Tracking: `GTM_ID` in `build.py` eintragen, dann erscheint der Einwilligungs-Banner (Akzeptieren/Ablehnen gleichwertig, Consent Mode v2). Ohne ID wird nichts geladen.
   gclid/UTM werden nur nach Einwilligung im Browser gespeichert (TKG 2021 § 165 Abs. 3).
+
+## Vorschau auf Vercel (ohne PHP)
+Vercel baut die Seite bei jedem Push auf `main` selbst: `vercel.json` setzt den Build-Befehl `python3 build.py --statisch` und den Ausgabeordner `site/`
+(in den Vercel-Projekteinstellungen muss dafür nichts eingetragen werden; Root Directory leer lassen).
+Vercel führt kein PHP aus, deshalb fehlt dort der PHP-Teil (`anfrage.php`, `api/`, `admin/`), sonst läge der Quelltext offen. Das heißt:
+- Das Anfrageformular sendet nichts. Nach dem letzten Schritt erklärt es das und bietet Anruf und eine vorbereitete E-Mail mit allen Angaben an.
+- Die E-Mail-Fenster (Exit-Popup, Hinweis) speichern keine Adresse, sondern bieten die Checkliste direkt an. Kein Dashboard.
+- Alle Seiten tragen „noindex“ (Meta-Tag und `X-Robots-Tag`), damit Google die Vorschau nicht neben der echten Website aufnimmt.
+
+Für den Livebetrieb mit Formular, E-Mail-Kontakten und Dashboard: PHP-Webspace, siehe unten. Lokal ansehen wie auf Vercel:
+`python3 build.py --statisch && cd site && python3 -m http.server 8080` (danach `python3 build.py` für den normalen Build).
 
 ## Veröffentlichen
 1. `python3 build.py`, dann den **Inhalt** von `site/` auf den Webspace laden (PHP 8.1+, pdo_sqlite; Apache mit .htaccess).

@@ -42,3 +42,6 @@ __pycache__/
 *~
 .vscode/
 .idea/
+
+# Vercel-CLI (lokale Projektverknüpfung)
+.vercel/

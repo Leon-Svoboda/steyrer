@@ -2,6 +2,9 @@
 # Bewusst nur Direktiven, die bei üblichem Shared Hosting erlaubt sind (mod_rewrite, mod_headers),
 # kein "Options", kein "php_value" (führt bei PHP-FPM zu Fehler 500), kein "Require" (braucht AllowOverride AuthConfig).
 
+# Eigene Fehlerseite, z. B. für Links auf die alte Website (braucht wie mod_rewrite nur AllowOverride FileInfo)
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 

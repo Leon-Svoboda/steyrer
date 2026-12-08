@@ -15,8 +15,15 @@
   <p class="anfrage__sr" aria-live="polite" data-anfrage-live></p>
 
   <div class="anfrage__fail" role="alert" tabindex="-1" data-anfrage-fail hidden>
-    <h3 class="anfrage__fail-title">Ihre Anfrage konnte leider nicht gesendet werden</h3>
-    <p>Das liegt an uns oder an der Verbindung, nicht an Ihnen. Ihre Angaben sind noch da. Bitte rufen Sie uns an oder schicken Sie die Anfrage per E-Mail, der Text ist dort schon vorbereitet.</p>
+    <div data-anfrage-fail-text="server">
+      <h3 class="anfrage__fail-title">Ihre Anfrage konnte leider nicht gesendet werden</h3>
+      <p>Das liegt an uns oder an der Verbindung, nicht an Ihnen. Ihre Angaben sind noch da. Bitte rufen Sie uns an oder schicken Sie die Anfrage per E-Mail, der Text ist dort schon vorbereitet.</p>
+    </div>
+    <!-- nur in der statischen Vorschau ohne PHP (build.py --statisch, z. B. Vercel) -->
+    <div data-anfrage-fail-text="statisch" hidden>
+      <h3 class="anfrage__fail-title">In dieser Vorschau sendet das Formular noch nichts</h3>
+      <p>Ihre Angaben sind noch da. Bitte rufen Sie uns an oder schicken Sie die Anfrage per E-Mail, der Text ist dort schon vorbereitet.</p>
+    </div>
     <div class="btn-row">
       <a class="btn btn--call" href="tel:{{PHONE_TEL}}">{{PHONE}} anrufen</a>
       <a class="btn btn--ghost" href="mailto:{{EMAIL}}" data-anfrage-mailto>Anfrage per E-Mail senden</a>

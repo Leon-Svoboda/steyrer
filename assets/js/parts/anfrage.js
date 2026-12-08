@@ -21,6 +21,11 @@
     return window.location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '';
   }
 
+  /* Statische Vorschau ohne PHP (build.py --statisch, z. B. Vercel): dort gibt es kein anfrage.php */
+  function isStatic() {
+    return document.documentElement.hasAttribute('data-statisch');
+  }
+
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
@@ -421,8 +426,11 @@
       mailto.setAttribute('href', mailBase + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body));
     }
 
-    function showFail() {
+    function showFail(statisch) {
       if (!fail) return;
+      Array.prototype.forEach.call(fail.querySelectorAll('[data-anfrage-fail-text]'), function (t) {
+        t.hidden = t.getAttribute('data-anfrage-fail-text') !== (statisch ? 'statisch' : 'server');
+      });
       updateMailto();
       fail.hidden = false;
       try { fail.focus({ preventScroll: false }); } catch (e) { fail.focus(); }
@@ -461,6 +469,9 @@
         }
       }
       fillHidden();
+
+      /* Statische Vorschau: nichts senden und nichts vortäuschen, gleich Anruf und vorbereitete E-Mail anbieten */
+      if (isStatic()) { showFail(true); return; }
 
       /* Lokale Vorschau: echter Versand, wenn ein PHP-Server läuft; sonst Demo-Modus */
       var local = isLocalPreview();
