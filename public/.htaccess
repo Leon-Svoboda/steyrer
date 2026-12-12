@@ -19,6 +19,15 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteCond %{HTTP:X-Forwarded-SSL} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Alte Adressen (alte Website) dauerhaft weiterleiten. Vor dem Launch alte Seite crawlen und fehlende ergänzen.
+  RewriteRule ^leistungen\.php$ /leistungen/ [R=301,L]
+  RewriteRule ^planung-und-beratung\.php$ /gesamtumbau/ [R=301,L]
+  RewriteRule ^schimmelentfernung\.php$ /schimmelsanierung/ [R=301,L]
+  RewriteRule ^kontakt-und-anreise\.php$ /kontakt/ [R=301,L]
+  RewriteRule ^impressum\.php$ /impressum/ [R=301,L]
+  RewriteRule ^sitemap\.php$ / [R=301,L]
+  RewriteRule ^AGB\.pdf$ /agb/ [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
